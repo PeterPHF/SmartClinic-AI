@@ -10,6 +10,8 @@ This project provides a centralized web application for managing essential hospi
 
 The login page is designed as a clean entry point for hospital staff and patients. It highlights secure access, quick sign-in, and a simple dashboard-focused experience for daily hospital operations.
 
+![SmartClinic AI login page](docs/images/login-page.png)
+
 - Branded CareLine HMS welcome screen
 - Username and password login form
 - Primary call-to-action for dashboard access
