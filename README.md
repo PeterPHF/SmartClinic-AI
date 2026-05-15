@@ -86,10 +86,14 @@ pip install django python-dotenv google-genai
 
 ### 4. Configure environment variables
 
-Create a `.env` file in the project root and add your Google API key:
+Create a `.env` file in the project root and add your Django and Gemini settings:
 
 ```env
-GOOGLE_API_KEY=your_google_api_key
+DJANGO_SECRET_KEY=change-me
+DJANGO_DEBUG=True
+DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost
+GEMINI_API_KEY=your_google_api_key
+GEMINI_MODEL=gemini-3-flash-preview
 ```
 
 ### 5. Apply migrations
