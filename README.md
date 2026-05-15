@@ -6,6 +6,16 @@ SmartClinic AI is a Django-based hospital management system designed to simplify
 
 This project provides a centralized web application for managing essential hospital operations in a clean and accessible interface. It combines traditional hospital management features with Google Gemini integration to generate an initial diagnosis suggestion from the patient's appointment reason.
 
+## Login Page
+
+The login page is designed as a clean entry point for hospital staff and patients. It highlights secure access, quick sign-in, and a simple dashboard-focused experience for daily hospital operations.
+
+- Branded CareLine HMS welcome screen
+- Username and password login form
+- Primary call-to-action for dashboard access
+- Secondary action for creating a new account
+- Supportive UI messaging for secure hospital access
+
 ## Features
 
 - Patient registration and authentication
