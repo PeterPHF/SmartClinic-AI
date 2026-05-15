@@ -1,0 +1,230 @@
+{% extends "base.html" %}
+
+{% block title %}Register | CareLine HMS{% endblock %}
+
+{% block extra_head %}
+<style>
+    .register-shell {
+        min-height: calc(100vh - 8rem);
+        background:
+            radial-gradient(circle at top right, rgba(13, 148, 136, 0.14), transparent 28rem),
+            linear-gradient(160deg, #f8fafc 0%, #ecfeff 42%, #f0fdfa 100%);
+    }
+
+    .register-panel {
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(14px);
+        box-shadow: 0 28px 70px rgba(15, 23, 42, 0.12);
+    }
+
+    .feature-surface {
+        background:
+            linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.04)),
+            linear-gradient(145deg, #0f766e, #082f49);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="register-shell rounded-[2rem] overflow-hidden">
+    <div class="grid min-h-[calc(100vh-10rem)] xl:grid-cols-[1fr_1.08fr]">
+        <div class="feature-surface relative hidden xl:flex flex-col justify-between p-10 text-white">
+            <div>
+                <div class="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium">
+                    <i class="fa-solid fa-hospital text-teal-100"></i>
+                    New account onboarding
+                </div>
+                <h1 class="mt-8 max-w-lg text-5xl font-bold leading-tight">
+                    Create secure access for patients.
+                </h1>
+                <p class="mt-5 max-w-xl text-base text-slate-200">
+                    Patients can create their portal account directly. Doctor accounts are managed separately and can log in once an account has been prepared for them.
+                </p>
+            </div>
+
+            <div class="grid gap-4">
+                <div class="rounded-3xl border border-white/15 bg-white/10 p-6">
+                    <div class="flex items-center gap-3">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15">
+                            <i class="fa-solid fa-user-injured text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-lg font-semibold">Patient registration</p>
+                            <p class="text-sm text-slate-200">Create a patient profile with personal details and account credentials.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-center px-4 py-10 sm:px-8">
+            <div class="register-panel w-full max-w-2xl rounded-[2rem] border border-white/70 p-8 sm:p-10">
+                <div class="mb-8">
+                    <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-teal-600 text-white shadow-lg shadow-teal-600/25">
+                        <i class="fa-solid fa-user-plus text-2xl"></i>
+                    </div>
+                    <h2 class="mt-5 text-3xl font-bold text-slate-900">Create account</h2>
+                    <p class="mt-2 text-sm text-slate-500">Register a patient account for CareLine HMS.</p>
+                </div>
+
+                {% if form_user.errors or form_patient.errors %}
+                    <div class="mb-6 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+                        Please review the highlighted fields and try again.
+                    </div>
+                {% endif %}
+
+                {% if error %}
+                    <div class="mb-6 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+                        {{ error }}
+                    </div>
+                {% endif %}
+
+                {% if form_user.non_field_errors or form_patient.non_field_errors %}
+                    <div class="mb-6 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+                        {% for err in form_user.non_field_errors %}
+                            <p>{{ err }}</p>
+                        {% endfor %}
+                        {% for err in form_patient.non_field_errors %}
+                            <p>{{ err }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <form method="post" class="space-y-6">
+                    {% csrf_token %}
+
+                    <div class="grid gap-5 sm:grid-cols-2">
+                        <div>
+                            <label for="username" class="mb-2 block text-sm font-semibold text-slate-700">Username</label>
+                            <input
+                                id="username"
+                                name="username"
+                                type="text"
+                                value="{{ request.POST.username|default:'' }}"
+                                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-slate-900 outline-none transition focus:border-teal-500 focus:ring-4 focus:ring-teal-100"
+                                placeholder="Choose a username"
+                                required
+                            >
+                            {% for err in form_user.username.errors %}
+                                <p class="mt-2 text-sm text-rose-600">{{ err }}</p>
+                            {% endfor %}
+                        </div>
+                        <div>
+                            <label for="email" class="mb-2 block text-sm font-semibold text-slate-700">Email</label>
+                            <input
+                                id="email"
+                                name="email"
+                                type="email"
+                                value="{{ request.POST.email|default:'' }}"
+                                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-slate-900 outline-none transition focus:border-teal-500 focus:ring-4 focus:ring-teal-100"
+                                placeholder="name@example.com"
+                                required
+                            >
+                            {% for err in form_user.email.errors %}
+                                <p class="mt-2 text-sm text-rose-600">{{ err }}</p>
+                            {% endfor %}
+                        </div>
+                        <div>
+                            <label for="password1" class="mb-2 block text-sm font-semibold text-slate-700">Password</label>
+                            <input
+                                id="password1"
+                                name="password1"
+                                type="password"
+                                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-slate-900 outline-none transition focus:border-teal-500 focus:ring-4 focus:ring-teal-100"
+                                placeholder="Create a password"
+                                required
+                            >
+                            {% for err in form_user.password1.errors %}
+                                <p class="mt-2 text-sm text-rose-600">{{ err }}</p>
+                            {% endfor %}
+                        </div>
+                        <div>
+                            <label for="password2" class="mb-2 block text-sm font-semibold text-slate-700">Confirm password</label>
+                            <input
+                                id="password2"
+                                name="password2"
+                                type="password"
+                                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-slate-900 outline-none transition focus:border-teal-500 focus:ring-4 focus:ring-teal-100"
+                                placeholder="Repeat the password"
+                                required
+                            >
+                            {% for err in form_user.password2.errors %}
+                                <p class="mt-2 text-sm text-rose-600">{{ err }}</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div id="patient-fields" class="space-y-5 rounded-3xl border border-slate-200 bg-slate-50/80 p-5">
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-100 text-teal-700">
+                                <i class="fa-solid fa-notes-medical"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-slate-900">Patient details</h3>
+                                <p class="text-sm text-slate-500">Complete your patient profile information to finish registration.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid gap-5 sm:grid-cols-2">
+                            <div>
+                                <label for="name" class="mb-2 block text-sm font-semibold text-slate-700">Full name</label>
+                                <input
+                                    id="name"
+                                    name="name"
+                                    type="text"
+                                    value="{{ request.POST.name|default:'' }}"
+                                    class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-slate-900 outline-none transition focus:border-teal-500 focus:ring-4 focus:ring-teal-100"
+                                    placeholder="Patient full name"
+                                >
+                                {% for err in form_patient.name.errors %}
+                                    <p class="mt-2 text-sm text-rose-600">{{ err }}</p>
+                                {% endfor %}
+                            </div>
+                            <div>
+                                <label for="phone" class="mb-2 block text-sm font-semibold text-slate-700">Phone</label>
+                                <input
+                                    id="phone"
+                                    name="phone"
+                                    type="tel"
+                                    value="{{ request.POST.phone|default:'' }}"
+                                    class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-slate-900 outline-none transition focus:border-teal-500 focus:ring-4 focus:ring-teal-100"
+                                    placeholder="01XXXXXXXXX"
+                                >
+                                {% for err in form_patient.phone.errors %}
+                                    <p class="mt-2 text-sm text-rose-600">{{ err }}</p>
+                                {% endfor %}
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label for="date_of_birth" class="mb-2 block text-sm font-semibold text-slate-700">Date of birth</label>
+                                <input
+                                    id="date_of_birth"
+                                    name="date_of_birth"
+                                    type="date"
+                                    value="{{ request.POST.date_of_birth|default:'' }}"
+                                    class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-slate-900 outline-none transition focus:border-teal-500 focus:ring-4 focus:ring-teal-100"
+                                >
+                                {% for err in form_patient.date_of_birth.errors %}
+                                    <p class="mt-2 text-sm text-rose-600">{{ err }}</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="inline-flex w-full items-center justify-center rounded-2xl bg-teal-600 px-4 py-3.5 text-sm font-semibold text-white transition hover:bg-teal-700 focus:outline-none focus:ring-4 focus:ring-teal-200"
+                    >
+                        <i class="fa-solid fa-user-check mr-2"></i>
+                        Create account
+                    </button>
+                </form>
+
+                <p class="mt-6 text-center text-sm text-slate-500">
+                    Already have an account?
+                    <a href="/login/" class="font-semibold text-teal-700 hover:text-teal-800">Sign in here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

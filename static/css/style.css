@@ -1,0 +1,46 @@
+/* Custom brand colors - Medical Blue/Teal */
+:root {
+    --primary-blue: #0f172a;
+    --medical-teal: #0d9488;
+}
+.sidebar-link:hover {
+    background-color: rgba(13, 148, 136, 0.1);
+    color: var(--medical-teal);
+}
+.login-shell {
+    min-height: calc(100vh - 8rem);
+    background:
+        radial-gradient(circle at top left, rgba(13, 148, 136, 0.16), transparent 28rem),
+        linear-gradient(135deg, #f8fafc 0%, #ecfeff 45%, #f0fdfa 100%);
+}
+
+.glass-panel {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+}
+
+.hero-pattern {
+    background-image:
+        linear-gradient(rgba(13, 148, 136, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(13, 148, 136, 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+}
+.register-shell {
+    min-height: calc(100vh - 8rem);
+    background:
+        radial-gradient(circle at top right, rgba(13, 148, 136, 0.14), transparent 28rem),
+        linear-gradient(160deg, #f8fafc 0%, #ecfeff 42%, #f0fdfa 100%);
+}
+
+.register-panel {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 28px 70px rgba(15, 23, 42, 0.12);
+}
+
+.feature-surface {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.04)),
+        linear-gradient(145deg, #0f766e, #082f49);
+}

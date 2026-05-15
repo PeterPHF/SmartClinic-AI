@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>{% block title %}CareLine Hospital{% endblock %}</title>
+    
+    <!-- Tailwind CSS for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for medical icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+
+    <!-- Top Navigation Bar -->
+    <nav class="bg-white border-b border-gray-200 fixed z-30 w-full">
+        <div class="px-3 py-3 lg:px-5 lg:pl-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center justify-start">
+                    <a href="/" class="text-xl font-bold flex items-center lg:ml-2.5">
+                        <i class="fa-solid fa-hospital-user text-teal-600 mr-2 text-2xl"></i>
+                        <span class="self-center whitespace-nowrap">CareLine <span class="text-teal-600">HMS</span></span>
+                    </a>
+                </div>
+                <div class="flex items-center">
+                    {% if user.is_authenticated %}
+                        <span class="hidden sm:block text-sm font-medium text-gray-500 mr-4">Welcome, {{ user.username }}</span>
+                        <a
+                            href="{% url 'logout' %}"
+                            class="mr-3 inline-flex items-center rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-semibold text-rose-700 transition hover:bg-rose-100"
+                        >
+                            <i class="fa-solid fa-right-from-bracket mr-2"></i>
+                            Logout
+                        </a>
+                        <div class="flex items-center ml-3">
+                            <div class="bg-teal-600 h-8 w-8 rounded-full flex items-center justify-center text-white font-bold">
+                                {{ user.username|slice:":1"|upper }}
+                            </div>
+                        </div>
+                    {% else %}
+                        <span class="hidden sm:block text-sm font-medium text-gray-500 mr-4">Welcome, Guest</span>
+                        <div class="flex items-center ml-3">
+                            <div class="bg-slate-400 h-8 w-8 rounded-full flex items-center justify-center text-white font-bold">
+                                G
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex overflow-hidden bg-white pt-16">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="fixed hidden z-20 h-full top-0 left-0 pt-16 flex flex-shrink-0 flex-col w-64 transition-width duration-75 lg:flex" aria-label="Sidebar">
+            <div class="relative flex-1 flex flex-col min-h-0 border-r border-gray-200 bg-white pt-0">
+                <div class="flex-1 flex flex-col pt-5 pb-4 overflow-y-auto">
+                    <div class="flex-1 px-3 space-y-1 bg-white divide-y divide-gray-200">
+                        <ul class="space-y-2 pb-2">
+                            <li>
+                                <a href="#" class="text-base text-gray-900 font-normal rounded-lg flex items-center p-2 sidebar-link">
+                                    <i class="fa-solid fa-chart-line w-6 h-6 text-gray-500 transition duration-75"></i>
+                                    <span class="ml-3">Dashboard</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="text-base text-gray-900 font-normal rounded-lg flex items-center p-2 sidebar-link">
+                                    <i class="fa-solid fa-user-injured w-6 h-6 text-gray-500 transition duration-75"></i>
+                                    <span class="ml-3">Patients</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="text-base text-gray-900 font-normal rounded-lg flex items-center p-2 sidebar-link">
+                                    <i class="fa-solid fa-calendar-check w-6 h-6 text-gray-500 transition duration-75"></i>
+                                    <span class="ml-3">Appointments</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div id="main-content" class="h-full w-full bg-gray-50 relative overflow-y-auto lg:ml-64">
+            <main>
+                <div class="pt-6 px-6 min-h-screen">
+                    <!-- Django Messages System -->
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="p-4 mb-4 text-sm {% if message.tags == 'success' %}text-green-700 bg-green-100{% else %}text-red-700 bg-red-100{% endif %} rounded-lg">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <!-- Page Content Injection -->
+                    {% block content %}{% endblock %}
+                </div>
+            </main>
+            
+            <footer class="bg-white md:flex md:items-center md:justify-between shadow rounded-lg p-4 md:p-6 xl:p-8 my-6 mx-4">
+                <p class="text-sm text-gray-500 text-center md:text-left">
+                    &copy; 2026 CareLine Hospital System. All rights reserved.
+                </p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Core Scripts -->
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
