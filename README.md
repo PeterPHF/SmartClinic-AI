@@ -68,7 +68,6 @@ SmartClinic AI/
 |-- hospital/               # Main application logic
 |-- static/                 # Static assets
 |-- templates/              # Shared templates
-|-- db.sqlite3              # SQLite database
 |-- manage.py               # Django management entry point
 |-- pyproject.toml          # Project dependencies and metadata
 |-- README.md               # Project documentation
@@ -80,20 +79,25 @@ SmartClinic AI/
 
 ```bash
 git clone <your-repository-url>
-cd Lab5
+cd SmartClinic-AI
 ```
 
-### 2. Create and activate a virtual environment
+### 2. Install uv
+
+If you don't have uv installed:
 
 ```bash
-python -m venv .venv
-.venv\Scripts\activate
+pip install uv
 ```
 
-### 3. Install dependencies
+Alternatively, follow the official uv installation instructions for your operating system.
+
+### 3. Install project dependencies
+
+Sync all dependencies defined in `pyproject.toml`:
 
 ```bash
-pip install django python-dotenv google-genai
+uv sync
 ```
 
 ### 4. Configure environment variables
@@ -108,25 +112,33 @@ GEMINI_API_KEY=your_google_api_key
 GEMINI_MODEL=gemini-3-flash-preview
 ```
 
-### 5. Apply migrations
+### 5. Create and apply migrations
+
+Generate migration files and apply them to the database:
 
 ```bash
-python manage.py migrate
+uv run python manage.py makemigrations
+uv run python manage.py migrate
 ```
 
-### 6. Create an admin user
+### 6. Create a superuser
 
 ```bash
-python manage.py createsuperuser
+uv run python manage.py createsuperuser
 ```
 
 ### 7. Run the development server
 
 ```bash
-python manage.py runserver
+uv run python manage.py runserver
 ```
 
-Open `http://127.0.0.1:8000/` in your browser.
+Open your browser and navigate to:
+
+```text
+http://127.0.0.1:8000/
+```
+
 
 ## How It Works
 
